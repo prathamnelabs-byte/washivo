@@ -1,0 +1,42 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  smoke:
+    name: smoke suite (fresh database)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Syntax check every JavaScript file
+        run: |
+          find server public -name '*.js' -print0 | xargs -0 -n1 node --check
+          echo "parsed $(find server public -name '*.js' | wc -l) files"
+
+      - name: Start the app on a throwaway database
+        run: |
+          mkdir -p "$RUNNER_TEMP/washivo-data"
+          WASHIVO_DATA="$RUNNER_TEMP/washivo-data" PORT=4173 node server/index.js \
+            > "$RUNNER_TEMP/app.log" 2>&1 &
+          for i in $(seq 1 40); do
+            if curl -sf http://localhost:4173/api/health > /dev/null; then
+              echo "up after ${i}s"; exit 0
+            fi
+            sleep 1
+          done
+          echo "server did not become healthy"; cat "$RUNNER_TEMP/app.log"; exit 1
+
+      - name: Smoke suite — 40 API assertions
+        run: node server/smoketest.js
+
+      - name: Server log on failure
+        if: failure()
+        run: cat "$RUNNER_TEMP/app.log"

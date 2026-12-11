@@ -1,5 +1,6 @@
 # Washivo — Car Wash Booking Platform (Kalol, Gujarat)
 
+<a href="https://github.com/prathamnelabs-byte/washivo/actions/workflows/ci.yml"><img src="https://github.com/prathamnelabs-byte/washivo/actions/workflows/ci.yml/badge.svg" alt="ci"></a>
 ![Node](https://img.shields.io/badge/Node.js-24-339933?logo=node.js&logoColor=white)
 ![zero dependencies](https://img.shields.io/badge/npm%20dependencies-0-1890F0)
 ![SQLite](https://img.shields.io/badge/SQLite-node%3Asqlite-003B57?logo=sqlite&logoColor=white)
