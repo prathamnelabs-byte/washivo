@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<title>Washivo — Car Wash Booking in Kalol, Gujarat | Zero Waiting</title>
+<meta name="description" content="Book a car wash in Kalol, Gujarat in under a minute. Compare nearby washing centres by distance, price and rating, reserve a live slot, pay online and track your car through every stage of the wash.">
+<meta name="keywords" content="car wash Kalol, car washing near me, car wash booking Gujarat, car detailing Kalol, washivo">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Washivo">
+<meta property="og:title" content="Washivo — Car Wash Booking in Kalol">
+<meta property="og:description" content="Nearby washing centres, live slots, online payment, live wash tracking. No queues.">
+<meta property="og:image" content="/assets/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Washivo — Car Wash Booking in Kalol">
+<meta name="twitter:description" content="Find a centre, book a slot, track the wash live.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Washivo",
+  "description": "Car wash booking platform connecting car owners in Kalol, Gujarat with nearby washing centres.",
+  "areaServed": { "@type": "City", "name": "Kalol" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Kalol", "addressRegion": "Gujarat", "addressCountry": "IN" },
+  "priceRange": "₹₹",
+  "makesOffer": [
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Exterior wash" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Interior cleaning" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Full car wash" } }
+  ]
+}
+</script>
+<meta name="theme-color" content="#1890F0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Washivo">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plus-jakarta-latin.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/theme.css?v=20261127">
+<link rel="stylesheet" href="/app/customer/styles.css?v=20261127">
+</head>
+<body>
+<noscript>
+  <div style="padding:32px 20px;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;max-width:640px;margin:0 auto;color:#0A1626">
+    <h1 style="font-size:26px;margin:0 0 8px">Washivo — Car Wash Booking in Kalol, Gujarat</h1>
+    <p style="font-size:15px;line-height:1.6;color:#33465E">
+      Washivo connects car owners in Kalol with nearby car-washing centres. Compare centres by distance,
+      rating and price, book a live time slot that respects each centre's washing capacity, pay online,
+      and track your car through every stage of the wash — exterior wash, interior cleaning, drying and
+      completion — without waiting in a queue.
+    </p>
+    <p style="font-size:15px;line-height:1.6;color:#33465E">
+      Wash centre owners can list their shop, add photos and prices, publish it, and manage bookings,
+      slots and staff from a single console.
+    </p>
+    <p style="font-size:14px;color:#7A90A8">Enable JavaScript to use the booking app.</p>
+  </div>
+</noscript>
+
+<!-- desktop stage: phone frame on a branded backdrop -->
+<div class="stage">
+  <div class="phone" id="phone">
+    <div class="phone-notch"></div>
+    <div class="app" id="app">
+      <!-- SPLASH -->
+      <div id="screen-splash" class="screen splash">
+        <div class="splash-logo">
+          <div class="splash-circle"><img src="/assets/washivo-mark.png" alt="Washivo"></div>
+        </div>
+        <div class="splash-brand">wash<span>ivo</span></div>
+        <div class="splash-tag">Car wash, zero waiting</div>
+        <div class="splash-bar"><i></i></div>
+      </div>
+
+      <!-- SCREEN HOST -->
+      <div id="screens"></div>
+
+      <!-- BOTTOM TABS -->
+      <nav id="tabbar" class="tabbar hide">
+        <button class="tab" data-tab="home">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+          <span>Home</span>
+        </button>
+        <button class="tab" data-tab="bookings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+          <span>Bookings</span>
+          <i class="tab-dot hide" id="tab-dot"></i>
+        </button>
+        <button class="tab tab-fab" data-tab="book-new">
+          <span class="fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </button>
+        <button class="tab" data-tab="vehicles">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17v2M18 17v2M4 17v-5l2-5h12l2 5v5"/><circle cx="7.5" cy="14.5" r="1"/><circle cx="16.5" cy="14.5" r="1"/></svg>
+          <span>Vehicles</span>
+        </button>
+        <button class="tab" data-tab="profile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+          <span>Profile</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <aside class="stage-side">
+    <div class="stage-logo"><img src="/assets/washivo-mark.png" alt=""><span>wash<b>ivo</b></span></div>
+    <h1>Car wash,<br>zero waiting.</h1>
+    <p>Discover washing centres across Kalol, compare prices, book a slot, pay online and track your car live — all from your phone.</p>
+    <div class="stage-points">
+      <div><span>✓</span> Real-time slot availability</div>
+      <div><span>✓</span> Online-only secure payments</div>
+      <div><span>✓</span> Live wash status &amp; queue</div>
+    </div>
+    <div class="stage-hint">Open this page on your phone for the full-screen app experience.</div>
+  </aside>
+</div>
+
+<div class="sheet-host hide" id="sheet-host"><div class="sheet" id="sheet"></div></div>
+
+<script src="/assets/common.js?v=20261127"></script>
+<script src="/app/customer/app.js?v=20261127"></script>
+<script src="/app/customer/flow.js?v=20261127"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+  }
+</script>
+</body>
+</html>

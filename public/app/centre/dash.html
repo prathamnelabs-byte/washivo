@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Washivo — Centre Dashboard</title>
+<meta name="theme-color" content="#1E6FE0">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/plus-jakarta-latin.woff2" crossorigin>
+<link rel="stylesheet" href="/assets/theme.css">
+<link rel="stylesheet" href="/app/centre/dash.css">
+</head>
+<body>
+<header class="dh" id="dh">
+  <div class="dh-l">
+    <h1 id="c-name">Washivo</h1>
+    <p id="c-sub">Centre Dashboard</p>
+  </div>
+  <span class="dh-state" id="c-state">● Open</span>
+</header>
+
+<section class="kpis" id="kpis">
+  <div class="kpi"><b id="k-bookings">—</b><span>Bookings</span></div>
+  <div class="kpi"><b id="k-pending">—</b><span>Pending</span></div>
+  <div class="kpi"><b id="k-kamai">—</b><span>Kamai</span></div>
+</section>
+
+<nav class="chips" id="chips">
+  <button class="chip on" data-f="all">Sab</button>
+  <button class="chip" data-f="new">Naye</button>
+  <button class="chip" data-f="confirmed">Confirmed</button>
+  <button class="chip" data-f="running">Chalu</button>
+  <button class="chip" data-f="done">Complete</button>
+</nav>
+
+<main id="list" class="list"><div class="skeleton"></div><div class="skeleton"></div></main>
+
+<nav class="tabs">
+  <a class="tab on" href="/dash">Bookings</a>
+  <a class="tab" href="/centre#/services">Services</a>
+  <a class="tab" href="/centre#/slots">Slots</a>
+  <a class="tab" href="/centre">Console</a>
+</nav>
+
+<div class="toast-host" id="toasts"></div>
+
+<script>
+  window.WV_STORAGE_PREFIX = 'wv_centre';
+  window.WV_LOGIN_PATH = '/owner';
+</script>
+<script src="/assets/common.js"></script>
+<script src="/app/centre/dash.js"></script>
+</body>
+</html>

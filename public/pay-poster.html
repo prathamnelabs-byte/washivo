@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Washivo · Pay by UPI</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    background:#F4F9FF; color:#0A1626; min-height:100vh; display:grid; place-items:center; padding:24px;
+  }
+  .poster {
+    width:100%; max-width:430px; background:#fff; border-radius:26px; padding:30px 26px 26px;
+    box-shadow:0 30px 70px -40px rgba(9,30,66,.45); text-align:center; border:1px solid #E2ECF7;
+  }
+  .brand { display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:6px; }
+  .mark {
+    width:42px; height:42px; border-radius:50%; display:grid; place-items:center; color:#fff; font-weight:800; font-size:20px;
+    background:linear-gradient(150deg,#4FC3F0,#1890F0 52%,#00549C);
+  }
+  .name { font-size:24px; font-weight:800; letter-spacing:-.02em; }
+  .name span { color:#1890F0; }
+  .tag { font-size:13px; color:#7A90A8; margin-bottom:22px; }
+  .qr { padding:16px; border:2px dashed #CBE4FA; border-radius:20px; display:inline-block; background:#fff; }
+  .qr img { display:block; width:260px; height:260px; }
+  .payto { margin-top:18px; font-size:13px; color:#7A90A8; text-transform:uppercase; letter-spacing:.12em; font-weight:800; }
+  .vpa { font-family:ui-monospace, Menlo, Consolas, monospace; font-size:19px; font-weight:800; margin-top:4px; }
+  .payee { font-size:15px; color:#33465E; margin-top:2px; }
+  .steps { margin-top:22px; text-align:left; display:grid; gap:9px; }
+  .step { display:flex; gap:10px; font-size:13.5px; color:#33465E; line-height:1.45; }
+  .step b { flex:0 0 22px; height:22px; border-radius:50%; background:#EAF5FE; color:#0B66B4; display:grid; place-items:center; font-size:12px; }
+  .foot { margin-top:22px; font-size:12px; color:#8FA4B8; }
+  .print { margin-top:18px; }
+  button { border:0; border-radius:99px; padding:13px 22px; font:inherit; font-weight:800; color:#fff; cursor:pointer;
+    background:linear-gradient(135deg,#1890F0,#00549C); box-shadow:0 14px 30px -12px rgba(24,144,240,.6); }
+  @media print {
+    body { background:#fff; padding:0; }
+    .poster { box-shadow:none; border:0; max-width:100%; }
+    .print { display:none; }
+  }
+</style>
+</head>
+<body>
+  <div class="poster">
+    <div class="brand"><div class="mark">W</div><div class="name">wash<span>ivo</span></div></div>
+    <div class="tag">Scan to pay for your car wash</div>
+    <div class="qr"><img id="qr" alt="UPI QR code" src="/api/pay/qr.png"></div>
+    <div class="payto">Pay to</div>
+    <div class="vpa" id="vpa">—</div>
+    <div class="payee" id="payee">Washivo</div>
+    <div class="steps">
+      <div class="step"><b>1</b><span>Open any UPI app — GPay, PhonePe, Paytm, BHIM.</span></div>
+      <div class="step"><b>2</b><span>Scan this QR and type the amount the counter tells you.</span></div>
+      <div class="step"><b>3</b><span>Show the payment screen — your wash is confirmed instantly.</span></div>
+    </div>
+    <div class="foot">This QR never changes. Washivo · Kalol, Gujarat</div>
+    <div class="print"><button onclick="window.print()">Print this poster</button></div>
+  </div>
+<script>
+  fetch('/api/pay/config').then(r => r.json()).then(c => {
+    if (c.vpa) document.getElementById('vpa').textContent = c.vpa;
+    if (c.payee) document.getElementById('payee').textContent = c.payee;
+    if (c.qr && c.qr.url) document.getElementById('qr').src = c.qr.url;
+  }).catch(() => {});
+</script>
+</body>
+</html>

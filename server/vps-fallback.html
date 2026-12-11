@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Washivo — starting…</title><meta name="theme-color" content="#1890F0">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{font-family:"Plus Jakarta Sans",-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:radial-gradient(680px 480px at 50% 20%,rgba(79,195,240,.24),transparent 62%),
+      radial-gradient(520px 380px at 82% 88%,rgba(24,144,240,.15),transparent 60%),#fff;
+    display:grid;place-items:center;padding:28px;color:#0A1626;text-align:center}
+  .wrap{max-width:340px;display:grid;justify-items:center;gap:14px}
+  .mark{width:106px;height:106px;border-radius:50%;background:#fff;border:1.5px solid #D5ECFD;
+    box-shadow:0 24px 60px rgba(24,144,240,.22);display:grid;place-items:center}
+  .drop{width:64px;height:74px;border-radius:50% 50% 50% 50%/58% 58% 42% 42%;
+    background:linear-gradient(150deg,#4FC3F0,#1890F0 52%,#00549C);position:relative;transform:rotate(0deg)}
+  .drop::after{content:"W";position:absolute;inset:0;display:grid;place-items:center;color:#fff;
+    font-weight:800;font-size:30px;letter-spacing:-1px;padding-top:8px;font-family:"Segoe UI",Arial}
+  h1{margin:6px 0 0;font-size:31px;font-weight:800;letter-spacing:-1.2px}
+  h1 span{color:#1890F0}
+  p{margin:0;color:#647A93;font-size:15px;line-height:1.55}
+  .bar{width:200px;height:5px;border-radius:99px;background:#D5ECFD;overflow:hidden;margin-top:4px}
+  .bar i{display:block;height:100%;width:40%;border-radius:99px;
+    background:linear-gradient(90deg,#4FC3F0,#1890F0);animation:run 1.2s cubic-bezier(.4,0,.2,1) infinite}
+  @keyframes run{0%{transform:translateX(-110%)}100%{transform:translateX(360%)}}
+  .st{font-size:13px;color:#8FA4B8;font-weight:600}
+  button{margin-top:8px;border:0;border-radius:99px;padding:14px 26px;font:inherit;font-weight:700;color:#fff;
+    background:linear-gradient(135deg,#1890F0,#00549C);box-shadow:0 14px 30px -10px rgba(24,144,240,.6);cursor:pointer}
+  button:active{transform:scale(.97)}
+</style></head>
+<body><div class="wrap">
+  <div class="mark"><div class="drop"></div></div>
+  <h1>wash<span>ivo</span></h1>
+  <p>Reconnecting to your wash…<br>Washivo is waking up. This can take a few seconds.</p>
+  <div class="bar"><i></i></div>
+  <div class="st" id="st">checking…</div>
+  <button onclick="location.replace('/')">Try now</button>
+</div>
+<script>
+  let n = 0;
+  const st = document.getElementById('st');
+  async function ping() {
+    n++; st.textContent = 'attempt ' + n + ' · ' + new Date().toLocaleTimeString();
+    try {
+      const r = await fetch('/api/health', { cache: 'no-store' });
+      if (r.ok) { st.textContent = 'connected — opening…'; location.replace('/'); return; }
+    } catch (e) {}
+    setTimeout(ping, 4000);
+  }
+  setTimeout(ping, 700);
+</script>
+</body></html>

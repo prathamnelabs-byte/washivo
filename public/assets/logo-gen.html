@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+  html,body{margin:0;padding:0;background:transparent;overflow:hidden}
+  #stage{width:100vw;height:100vh;display:grid;place-items:center;background:transparent}
+</style></head>
+<body><div id="stage"></div>
+<script>
+/* ---------- Washivo original logo v2: droplet + W ----------
+   Tangent-continuous teardrop (no shoulder kinks) + bold rounded W
+   with edge padding checked at every vertex.                       */
+const SKY = '#4FC3F0', BRAND = '#1890F0', DEEP = '#00549C';
+
+/* fixed geometry in a 512 box:
+   bulb circle: center (256,318) r=150 · tip (256,54) · bottom (256,468) */
+const DROPLET = 'M256 54 C285 140 406 220 406 318 A150 150 0 1 1 106 318 C106 220 227 140 256 54 Z';
+const W_PTS = [[172,276],[214,368],[256,314],[298,368],[340,276]];
+const W_D = 'M' + W_PTS.map(p => p.join(' ')).join(' L ');
+
+function markSVG(size, variant) {
+  const gid = 'g' + Math.random().toString(36).slice(2, 8);
+  const grad = `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="${SKY}"/><stop offset=".5" stop-color="${BRAND}"/><stop offset="1" stop-color="${DEEP}"/>
+    </linearGradient></defs>`;
+  if (variant === 'tile') {
+    return `<svg width="${size}" height="${size}" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+      ${grad}
+      <rect width="512" height="512" rx="116" fill="url(#${gid})"/>
+      <circle cx="416" cy="96" r="140" fill="#ffffff" fill-opacity=".08"/>
+      <circle cx="76" cy="444" r="104" fill="#ffffff" fill-opacity=".05"/>
+      <g transform="translate(97.3 88.8) scale(0.62)">
+        <path d="${DROPLET}" fill="#FFFFFF"/>
+        <path d="${W_D}" stroke="${DEEP}" stroke-width="54" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </g>
+    </svg>`;
+  }
+  return `<svg width="${size}" height="${size}" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+    ${grad}
+    <path d="${DROPLET}" fill="url(#${gid})"/>
+    <path d="${W_D}" stroke="#FFFFFF" stroke-width="54" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </svg>`;
+}
+const params = new URLSearchParams(location.search);
+document.getElementById('stage').innerHTML = markSVG(Number(params.get('s') || 512), params.get('v') || 'mark');
+</script></body></html>

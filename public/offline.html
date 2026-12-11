@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Washivo — starting…</title><meta name="theme-color" content="#1890F0">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{font-family:"Plus Jakarta Sans",-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:radial-gradient(680px 480px at 50% 22%,rgba(79,195,240,.22),transparent 62%),
+      radial-gradient(520px 380px at 82% 88%,rgba(24,144,240,.14),transparent 60%),#fff;
+    display:grid;place-items:center;padding:28px;color:#0A1626;text-align:center}
+  .wrap{max-width:340px;display:grid;justify-items:center;gap:14px}
+  .mark{width:104px;height:104px;border-radius:50%;background:#fff;border:1.5px solid #D5ECFD;
+    box-shadow:0 24px 60px rgba(24,144,240,.22);display:grid;place-items:center}
+  .mark img{width:66px;height:66px}
+  h1{margin:8px 0 0;font-size:30px;font-weight:800;letter-spacing:-1px}
+  h1 span{color:#1890F0}
+  p{margin:0;color:#647A93;font-size:15px;line-height:1.55}
+  .bar{width:200px;height:5px;border-radius:99px;background:#D5ECFD;overflow:hidden;margin-top:6px}
+  .bar i{display:block;height:100%;width:40%;border-radius:99px;
+    background:linear-gradient(90deg,#4FC3F0,#1890F0);animation:run 1.25s cubic-bezier(.4,0,.2,1) infinite}
+  @keyframes run{0%{transform:translateX(-110%)}100%{transform:translateX(360%)}}
+  .st{font-size:13px;color:#8FA4B8;font-weight:600}
+  button{margin-top:6px;border:0;border-radius:99px;padding:14px 26px;font:inherit;font-weight:700;color:#fff;
+    background:linear-gradient(135deg,#1890F0,#00549C);box-shadow:0 14px 30px -10px rgba(24,144,240,.6);cursor:pointer}
+  button:active{transform:scale(.97)}
+</style></head>
+<body><div class="wrap">
+  <div class="mark"><img src="/assets/washivo-mark.png" alt="" onerror="this.style.display='none'"></div>
+  <h1>wash<span>ivo</span></h1>
+  <p>Reconnecting to Washivo…<br>This takes a few seconds on a weak network.</p>
+  <div class="bar"><i></i></div>
+  <div class="st" id="st">checking connection…</div>
+  <button onclick="retry()">Try now</button>
+</div>
+<script>
+  let n = 0;
+  const st = document.getElementById('st');
+  async function ping() {
+    n++;
+    st.textContent = 'attempt ' + n + ' · ' + new Date().toLocaleTimeString();
+    try {
+      const r = await fetch('/api/health', { cache: 'no-store' });
+      if (r.ok) { st.textContent = 'connected — opening…'; location.replace('/'); return; }
+    } catch (e) {}
+    setTimeout(ping, 4000);
+  }
+  function retry() { location.replace('/'); }
+  setTimeout(ping, 600);
+</script>
+</body></html>
