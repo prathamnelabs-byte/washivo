@@ -39,24 +39,50 @@
   </div>
 <script>
 /* This page never changes. It reads link.json (updated by the Washivo watchdog whenever the
-   tunnel address changes) and forwards to the live app. If the fetch fails, it uses the
-   built-in fallback below. */
+   tunnel address changes), checks the target is actually answering, and only then forwards.
+   If the app is between restarts it retries quietly instead of showing a DNS error page. */
 (function () {
   var FALLBACK = window.__WASHIVO_URL__ || '';
   var msg = document.getElementById('msg'), ring = document.getElementById('ring');
   var go = document.getElementById('go'), foot = document.getElementById('foot');
-  function show(url) {
-    if (!url) { msg.textContent = 'The link is being updated. Please refresh in a moment.'; ring.style.display = 'none'; return; }
+  var lastGood = '';
+
+  function setLink(url) {
+    if (!url) return;
     go.href = url;
-    foot.textContent = 'If it does not open by itself, tap “Open Washivo”.';
-    try { location.replace(url); } catch (e) { }
+    foot.textContent = 'If it does not open by itself, tap \u201cOpen Washivo\u201d.';
   }
-  var ctl = new AbortController();
-  var t = setTimeout(function () { ctl.abort(); show(FALLBACK); }, 4000);
-  fetch('link.json?ts=' + Date.now(), { cache: 'no-store', signal: ctl.signal })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (j) { clearTimeout(t); show((j && j.url) || FALLBACK); })
-    .catch(function () { clearTimeout(t); show(FALLBACK); });
+  function reachable(url) {
+    return new Promise(function (resolve) {
+      var ctl = new AbortController();
+      var t = setTimeout(function () { ctl.abort(); resolve(false); }, 4000);
+      fetch(url + '/api/health?ts=' + Date.now(), { mode: 'no-cors', cache: 'no-store', signal: ctl.signal })
+        .then(function () { clearTimeout(t); resolve(true); })
+        .catch(function () { clearTimeout(t); resolve(false); });
+    });
+  }
+  function getTarget() {
+    var ctl = new AbortController();
+    var t = setTimeout(function () { ctl.abort(); }, 3500);
+    return fetch('link.json?ts=' + Date.now(), { cache: 'no-store', signal: ctl.signal })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { clearTimeout(t); return (j && j.url) || lastGood || FALLBACK; })
+      .catch(function () { clearTimeout(t); return lastGood || FALLBACK; });
+  }
+  async function tryOnce() {
+    var url = await getTarget();
+    if (url) { lastGood = url; setLink(url); }
+    if (url && await reachable(url)) { location.replace(url); return true; }
+    return false;
+  }
+  async function loop() {
+    msg.textContent = 'Opening Washivo\u2026';
+    for (var i = 0; i < 2; i++) { if (await tryOnce()) return; await new Promise(function (r) { setTimeout(r, 1500); }); }
+    ring.style.display = '';
+    msg.textContent = 'Washivo is waking up \u2014 reconnecting automatically\u2026';
+    setTimeout(loop, 4000);
+  }
+  loop();
 })();
 </script>
 <script>
