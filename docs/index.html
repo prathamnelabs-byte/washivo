@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-store, max-age=0">
+<title>Washivo — car wash booking in Kalol</title>
+<meta name="description" content="Washivo — book a car wash in Kalol, Gujarat. No waiting, no calls.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231890F0'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='34' fill='%23fff' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;background:#F4F9FE;color:#0F2E6B;display:grid;place-items:center;padding:24px}
+  .card{max-width:420px;width:100%;background:#fff;border:1px solid #E3ECF6;border-radius:26px;padding:38px 26px 30px;text-align:center;box-shadow:0 24px 60px -34px rgba(24,144,240,.55)}
+  .brand{font-size:38px;font-weight:800;letter-spacing:-.05em;font-style:italic;margin:0}
+  .brand span{color:#1890F0}
+  .tag{color:#7A90A8;font-size:13.5px;font-weight:600;margin:4px 0 26px}
+  .ring{width:46px;height:46px;margin:0 auto 18px;border-radius:50%;border:4px solid #E3ECF6;border-top-color:#1890F0;animation:spin .9s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  p.msg{font-size:14px;color:#37506B;margin:0 0 16px;line-height:1.55;min-height:22px}
+  a.go{display:inline-block;padding:14px 28px;border-radius:999px;background:#1890F0;color:#fff;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 12px 26px -12px rgba(24,144,240,.7)}
+  .foot{margin-top:22px;font-size:12px;color:#7A90A8;word-break:break-all}
+</style>
+</head>
+<body>
+  <div class="card">
+    <p class="brand">wash<span>ivo</span></p>
+    <p class="tag">Car wash, zero waiting · Kalol</p>
+    <div class="ring" id="ring" aria-hidden="true"></div>
+    <p class="msg" id="msg">Opening Washivo…</p>
+    <a class="go" id="go" href="#" rel="noopener">Open Washivo</a>
+    <div class="foot" id="foot"></div>
+  </div>
+<script>
+/* This page never changes. It reads link.json (updated by the Washivo watchdog whenever the
+   tunnel address changes) and forwards to the live app. If the fetch fails, it uses the
+   built-in fallback below. */
+(function () {
+  var FALLBACK = window.__WASHIVO_URL__ || '';
+  var msg = document.getElementById('msg'), ring = document.getElementById('ring');
+  var go = document.getElementById('go'), foot = document.getElementById('foot');
+  function show(url) {
+    if (!url) { msg.textContent = 'The link is being updated. Please refresh in a moment.'; ring.style.display = 'none'; return; }
+    go.href = url;
+    foot.textContent = 'If it does not open by itself, tap “Open Washivo”.';
+    try { location.replace(url); } catch (e) { }
+  }
+  var ctl = new AbortController();
+  var t = setTimeout(function () { ctl.abort(); show(FALLBACK); }, 4000);
+  fetch('link.json?ts=' + Date.now(), { cache: 'no-store', signal: ctl.signal })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { clearTimeout(t); show((j && j.url) || FALLBACK); })
+    .catch(function () { clearTimeout(t); show(FALLBACK); });
+})();
+</script>
+</body>
+</html>
