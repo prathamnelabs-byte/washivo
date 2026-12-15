@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-store, max-age=0">
 <title>Washivo — car wash booking in Kalol</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1890F0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Washivo">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Washivo — book a car wash in Kalol, Gujarat. No waiting, no calls.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231890F0'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='800' font-size='34' fill='%23fff' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
 <style>
@@ -52,6 +58,9 @@
     .then(function (j) { clearTimeout(t); show((j && j.url) || FALLBACK); })
     .catch(function () { clearTimeout(t); show(FALLBACK); });
 })();
+</script>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
 </script>
 </body>
 </html>
